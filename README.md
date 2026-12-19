@@ -14,6 +14,13 @@
 
 Regex WAFs are fast and predictable, but one encoding the rules didn't expect is enough to get through. ML classifiers catch more variants, but they're hard to trust alone. VESSA runs both on every request and lets them check each other.
 
+## Where it fits
+
+- **In front of an app you already run.** Start the reverse proxy, point traffic at it, and VESSA screens every request before it reaches your backend. No code changes.
+- **Inside a Python web app.** Add it as FastAPI middleware, or as WSGI middleware for Flask and Django.
+- **As an analysis API for your own systems.** Send a request's IP, path, headers and body to `/analyze-request`, or check an IP, domain or URL against reputation data, and get back a verdict your system can act on. `firewall-app/examples/client_integration.py` shows a client.
+- **Training your own detector.** `dataset-generator` builds labeled HTTP traffic (SQL and NoSQL injection, XSS, path traversal, command injection, template injection, XXE, JWT attacks and more), and `absolution` trains the DistilBERT models on it.
+
 ## How it decides
 
 Each request goes down three paths in parallel:
