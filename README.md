@@ -22,6 +22,17 @@ Each request goes down three paths in parallel:
 2. **Models.** A DistilBERT binary classifier says *attack or not*; a 19-class model says *what kind*. A decision cascade settles disagreements, and energy-based out-of-distribution scoring flags requests unlike anything in training instead of guessing.
 3. **Threat intel.** YARA rules and IP reputation.
 
+```mermaid
+flowchart LR
+    Q[Request] --> R[Signature rules]
+    Q --> M[DistilBERT<br/>attack or not + 19 classes]
+    Q --> I[YARA + IP reputation]
+    R --> D{Decision cascade}
+    M --> D
+    I --> D
+    D --> A[block · monitor · simulate · challenge]
+```
+
 The result is one of four actions you configure: block, monitor, simulate or challenge. Every decision shows up on a React dashboard with attack categories and source IP trends.
 
 ## Quick start
