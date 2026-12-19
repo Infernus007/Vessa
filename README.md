@@ -62,4 +62,4 @@ VESSA is beta. It's a good fit for staging environments, security research and l
 
 ## License
 
-Apache 2.0. Built by [Jash Naik](https://jashnaik.vercel.app).
+Apache 2.0. Built by [Jash Naik](https://jashnaik-portfolio.vercel.app).
