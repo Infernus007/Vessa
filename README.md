@@ -60,10 +60,6 @@ VESSA is beta. It's a good fit for staging environments, security research and l
 - The models were trained on about 50K samples and haven't been measured on real production traffic, so the false positive rate is unknown.
 - Threat intel ships with demo data; plug in a real feed such as AbuseIPDB.
 
-## Research
-
-The design and evaluation are written up in [VESSA_Research_Paper.pdf](VESSA_Research_Paper.pdf). The traffic generator used for training data is covered in [this post](https://jashnaik.vercel.app/en/docs/security/writing/bert-attack-detection).
-
 ## License
 
 Apache 2.0. Built by [Jash Naik](https://jashnaik.vercel.app).
